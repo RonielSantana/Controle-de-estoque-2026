@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Dados locais do backend
+backend/data/
+backend/uploads/
+
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

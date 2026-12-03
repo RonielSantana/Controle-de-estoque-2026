@@ -1,0 +1,408 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v8",
+  "resources": [
+    {
+      "_id": "wrk_estoque",
+      "_type": "workspace",
+      "name": "Controle de Estoque - Projeto Integrador",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_estoque",
+      "name": "Base",
+      "data": {
+        "base_url": "http://localhost:3000/api"
+      }
+    },
+    {
+      "_id": "fld_f",
+      "_type": "request_group",
+      "parentId": "wrk_estoque",
+      "name": "Fornecedores"
+    },
+    {
+      "_id": "fld_p",
+      "_type": "request_group",
+      "parentId": "wrk_estoque",
+      "name": "Produtos"
+    },
+    {
+      "_id": "fld_a",
+      "_type": "request_group",
+      "parentId": "wrk_estoque",
+      "name": "Associação"
+    },
+    {
+      "_id": "req_1",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Listar fornecedores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_2",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Buscar fornecedor (busca)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores?busca=alfa",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_3",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Obter fornecedor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores/1",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_4",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Cadastrar fornecedor (cenário 1)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/fornecedores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome_empresa\": \"Distribuidora Alfa Ltda\",\n  \"cnpj\": \"11.222.333/0001-81\",\n  \"endereco\": \"Rua das Flores, 100, Centro, Luziânia - GO\",\n  \"telefone\": \"(61) 3333-4444\",\n  \"email\": \"contato@alfa.com.br\",\n  \"contato_principal\": \"Maria Souza\"\n}"
+      }
+    },
+    {
+      "_id": "req_5",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "CNPJ duplicado (cenário 2)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/fornecedores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome_empresa\": \"Distribuidora Alfa Ltda\",\n  \"cnpj\": \"11.222.333/0001-81\",\n  \"endereco\": \"Rua das Flores, 100, Centro, Luziânia - GO\",\n  \"telefone\": \"(61) 3333-4444\",\n  \"email\": \"contato@alfa.com.br\",\n  \"contato_principal\": \"Maria Souza\"\n}"
+      }
+    },
+    {
+      "_id": "req_6",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Dados inválidos (cenário 3)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/fornecedores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome_empresa\": \"\",\n  \"cnpj\": \"11.111.111/1111-11\",\n  \"email\": \"x@\"\n}"
+      }
+    },
+    {
+      "_id": "req_7",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Atualizar fornecedor",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/fornecedores/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome_empresa\": \"Distribuidora Alfa Ltda\",\n  \"cnpj\": \"11.222.333/0001-81\",\n  \"endereco\": \"Rua das Flores, 100, Centro, Luziânia - GO\",\n  \"telefone\": \"(61) 98888-7777\",\n  \"email\": \"contato@alfa.com.br\",\n  \"contato_principal\": \"Maria Souza\"\n}"
+      }
+    },
+    {
+      "_id": "req_8",
+      "_type": "request",
+      "parentId": "fld_f",
+      "name": "Excluir fornecedor",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/fornecedores/1",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_9",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Categorias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/categorias",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Obter produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/1",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Cadastrar produto (cenário 1, multipart)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "multipart/form-data"
+        }
+      ],
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "name": "nome",
+            "value": "Arroz Tipo 1 5kg"
+          },
+          {
+            "name": "codigo_barras",
+            "value": "7891234567895"
+          },
+          {
+            "name": "descricao",
+            "value": "Pacote de arroz agulhinha"
+          },
+          {
+            "name": "quantidade",
+            "value": "40"
+          },
+          {
+            "name": "preco",
+            "value": "27,90"
+          },
+          {
+            "name": "categoria",
+            "value": "Alimentos"
+          },
+          {
+            "name": "categoria_outro",
+            "value": ""
+          },
+          {
+            "name": "data_validade",
+            "value": "2027-06-30"
+          },
+          {
+            "name": "imagem",
+            "type": "file",
+            "fileName": "",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Código de barras duplicado (cenário 2)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Outro\",\n  \"codigo_barras\": \"7891234567895\",\n  \"descricao\": \"x\",\n  \"categoria\": \"Alimentos\"\n}"
+      }
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Dados inválidos (cenário 3)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"codigo_barras\": \"12ab\",\n  \"descricao\": \"\",\n  \"quantidade\": \"-1\",\n  \"categoria\": \"\"\n}"
+      }
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Atualizar produto",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/produtos/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "multipart/form-data"
+        }
+      ],
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "name": "nome",
+            "value": "Arroz Tipo 1 5kg"
+          },
+          {
+            "name": "codigo_barras",
+            "value": "7891234567895"
+          },
+          {
+            "name": "descricao",
+            "value": "Pacote de arroz agulhinha"
+          },
+          {
+            "name": "quantidade",
+            "value": "55"
+          },
+          {
+            "name": "preco",
+            "value": "27,90"
+          },
+          {
+            "name": "categoria",
+            "value": "Alimentos"
+          },
+          {
+            "name": "categoria_outro",
+            "value": ""
+          },
+          {
+            "name": "data_validade",
+            "value": "2027-06-30"
+          },
+          {
+            "name": "imagem",
+            "type": "file",
+            "fileName": "",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_p",
+      "name": "Excluir produto",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produtos/1",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_a",
+      "name": "Fornecedores do produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/1/fornecedores",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_18",
+      "_type": "request",
+      "parentId": "fld_a",
+      "name": "Associar fornecedor (cenário 1)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos/1/fornecedores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"fornecedor_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_a",
+      "name": "Associação repetida (cenário 2)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos/1/fornecedores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"fornecedor_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_a",
+      "name": "Desassociar fornecedor (cenário 3)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produtos/1/fornecedores/1",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_a",
+      "name": "Produtos do fornecedor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fornecedores/1/produtos",
+      "headers": [],
+      "body": {}
+    }
+  ]
+}
